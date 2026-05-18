@@ -1,0 +1,133 @@
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-sm form-card">
+        <div class="card-body p-4">
+          <h1 class="h3 mb-1 text-center">Crear cuenta</h1>
+          <p class="text-muted text-center mb-4">Completá los datos para registrarte.</p>
+
+          <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+            <div class="mb-3">
+              <label for="correo" class="form-label">Correo electrónico</label>
+              <input
+                id="correo"
+                type="email"
+                formControlName="correo"
+                class="form-control"
+                [class.is-invalid]="correo.invalid && correo.touched"
+                autocomplete="email"
+              />
+              @if (correo.touched && correo.errors?.['required']) {
+                <div class="invalid-feedback">El correo es obligatorio.</div>
+              }
+              @if (correo.touched && correo.errors?.['email']) {
+                <div class="invalid-feedback">Formato de correo inválido.</div>
+              }
+            </div>
+
+            <div class="row">
+              <div class="col-sm-6 mb-3">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input
+                  id="nombre"
+                  type="text"
+                  formControlName="nombre"
+                  class="form-control"
+                  [class.is-invalid]="nombre.invalid && nombre.touched"
+                  autocomplete="given-name"
+                />
+                @if (nombre.touched && nombre.invalid) {
+                  <div class="invalid-feedback">Ingresá al menos 2 caracteres.</div>
+                }
+              </div>
+              <div class="col-sm-6 mb-3">
+                <label for="apellido" class="form-label">Apellido</label>
+                <input
+                  id="apellido"
+                  type="text"
+                  formControlName="apellido"
+                  class="form-control"
+                  [class.is-invalid]="apellido.invalid && apellido.touched"
+                  autocomplete="family-name"
+                />
+                @if (apellido.touched && apellido.invalid) {
+                  <div class="invalid-feedback">Ingresá al menos 2 caracteres.</div>
+                }
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="edad" class="form-label">Edad</label>
+              <input
+                id="edad"
+                type="number"
+                min="13"
+                max="120"
+                formControlName="edad"
+                class="form-control"
+                [class.is-invalid]="edad.invalid && edad.touched"
+              />
+              @if (edad.touched && edad.errors?.['required']) {
+                <div class="invalid-feedback">La edad es obligatoria.</div>
+              }
+              @if (edad.touched && (edad.errors?.['min'] || edad.errors?.['max'])) {
+                <div class="invalid-feedback">La edad debe estar entre 13 y 120.</div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Contraseña</label>
+              <input
+                id="password"
+                type="password"
+                formControlName="password"
+                class="form-control"
+                [class.is-invalid]="password.invalid && password.touched"
+                autocomplete="new-password"
+              />
+              @if (password.touched && password.errors?.['required']) {
+                <div class="invalid-feedback">La contraseña es obligatoria.</div>
+              }
+              @if (password.touched && password.errors?.['minlength']) {
+                <div class="invalid-feedback">Mínimo 6 caracteres.</div>
+              }
+            </div>
+
+            <div class="mb-4">
+              <label for="passwordConfirm" class="form-label">Confirmar contraseña</label>
+              <input
+                id="passwordConfirm"
+                type="password"
+                formControlName="passwordConfirm"
+                class="form-control"
+                [class.is-invalid]="passwordsNoCoinciden"
+                autocomplete="new-password"
+              />
+              @if (passwordsNoCoinciden) {
+                <div class="invalid-feedback">Las contraseñas no coinciden.</div>
+              }
+            </div>
+
+            <button type="submit" class="btn btn-success w-100" [disabled]="form.invalid">
+              <i class="bi bi-person-plus me-1"></i>Registrarme
+            </button>
+          </form>
+
+          <hr class="my-4" />
+          <p class="text-center small mb-0">
+            ¿Ya tenés cuenta? <a routerLink="/login">Iniciá sesión</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+@if (modalVisible()) {
+  <app-modal
+    title="Funcionalidad pendiente"
+    message="El registro real se implementa en el Sprint #2 (Supabase Auth + tabla usuarios)."
+    type="info"
+    (closed)="modalVisible.set(false)"
+  />
+}

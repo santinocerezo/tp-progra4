@@ -1,0 +1,19 @@
+// Estilos globales de la app.
+// Bootstrap y Bootstrap Icons se inyectan vía angular.json -> styles[].
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #f5f7fa;
+  color: #212529;
+}
+
+// Tipografía con más peso para títulos.
+h1, h2, h3 { font-weight: 600; }
+
+// Suavizar transición global de links de Bootstrap.
+a { transition: color 0.15s ease; }

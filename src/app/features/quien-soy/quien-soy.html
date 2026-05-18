@@ -1,0 +1,88 @@
+<section class="container py-5">
+  <h1 class="h2 mb-4 text-center">Quién Soy</h1>
+
+  <!-- Estado: cargando -->
+  @if (cargando()) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+      <p class="text-muted mt-3 mb-0">Trayendo datos desde GitHub...</p>
+    </div>
+  }
+
+  <!-- Estado: error -->
+  @if (error()) {
+    <div class="alert alert-warning text-center" role="alert">
+      <i class="bi bi-exclamation-triangle me-2"></i>{{ error() }}
+    </div>
+  }
+
+  <!-- Estado: cargado correctamente -->
+  @if (usuario(); as user) {
+    <div class="card shadow-sm profile-card fade-in mb-4">
+      <div class="row g-0">
+        <div class="col-md-4 text-center p-4">
+          <img
+            [src]="user.avatar_url"
+            [alt]="'Avatar de ' + (user.name || user.login)"
+            class="rounded-circle img-thumbnail avatar"
+          />
+        </div>
+        <div class="col-md-8">
+          <div class="card-body">
+            <h2 class="card-title h4 mb-1">{{ user.name || user.login }}</h2>
+            <p class="text-muted mb-2">{{ '@' + user.login }}</p>
+
+            @if (user.bio) {
+              <p class="mb-3">{{ user.bio }}</p>
+            }
+
+            <ul class="list-unstyled small mb-3">
+              @if (user.location) {
+                <li><i class="bi bi-geo-alt me-2"></i>{{ user.location }}</li>
+              }
+              @if (user.company) {
+                <li><i class="bi bi-building me-2"></i>{{ user.company }}</li>
+              }
+              <li><i class="bi bi-folder me-2"></i>{{ user.public_repos }} repositorios públicos</li>
+              <li><i class="bi bi-people me-2"></i>{{ user.followers }} seguidores · {{ user.following }} siguiendo</li>
+              <li><i class="bi bi-calendar me-2"></i>En GitHub desde {{ user.created_at | date: 'mediumDate' }}</li>
+            </ul>
+
+            <a [href]="user.html_url" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm">
+              <i class="bi bi-github me-1"></i>Ver perfil en GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Datos académicos: NO vienen de GitHub, son fijos del alumno. -->
+  <div class="card shadow-sm mb-4 fade-in">
+    <div class="card-body">
+      <h2 class="h5 mb-3"><i class="bi bi-mortarboard me-2"></i>Datos académicos</h2>
+      <ul class="list-unstyled mb-0">
+        <li><strong>Alumno:</strong> Santino Cerezo</li>
+        <li><strong>Materia:</strong> Programación IV</li>
+        <li><strong>Nivel:</strong> 4° Cuatrimestre</li>
+        <li><strong>Institución:</strong> UTN Avellaneda — Tecnicatura Universitaria en Programación</li>
+        <li><strong>Trabajo Práctico:</strong> TP #1 — Sala de Juegos</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Juego propio: placeholder hasta el Sprint #4. -->
+  <!-- TODO Sprint #4: definir juego propio y reemplazar este texto. -->
+  <div class="card shadow-sm fade-in">
+    <div class="card-body">
+      <h2 class="h5 mb-3"><i class="bi bi-controller me-2"></i>Mi juego propio</h2>
+      <p class="text-muted mb-0">
+        El juego propio se elegirá durante el Sprint #4. Acá irá el nombre,
+        la descripción y las reglas. No podrá ser Tateti, Memotest ni
+        Piedra-Papel-Tijeras (excluidos por la consigna del PDF).
+      </p>
+    </div>
+  </div>
+</section>

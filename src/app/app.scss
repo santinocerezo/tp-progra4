@@ -1,0 +1,11 @@
+// Layout vertical de página completa para que el footer quede al pie aún
+// cuando el contenido de la ruta sea corto.
+.app-wrapper {
+  background-color: #f5f7fa;
+}
+
+main {
+  // El navbar es sticky con altura ~56px en mobile y ~60px en desktop.
+  // Sin esto, la animación de transición de rutas se mezclaría con el navbar.
+  position: relative;
+}

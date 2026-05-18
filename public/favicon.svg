@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#0d6efd"/>
+  <!-- Cruceta -->
+  <rect x="10" y="28" width="20" height="8" rx="2" fill="#fff"/>
+  <rect x="16" y="22" width="8" height="20" rx="2" fill="#fff"/>
+  <!-- Botones de la derecha -->
+  <circle cx="44" cy="26" r="5" fill="#dc3545"/>
+  <circle cx="52" cy="38" r="5" fill="#ffc107"/>
+  <!-- Línea separadora superior -->
+  <rect x="6" y="14" width="52" height="3" rx="1.5" fill="#fff" opacity="0.35"/>
+</svg>

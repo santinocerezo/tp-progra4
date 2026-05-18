@@ -1,0 +1,5 @@
+// Footer pegado al final de la página: el contenedor padre usa flex-column
+// + min-height 100vh y el footer aprovecha el `mt-auto` de Bootstrap.
+footer {
+  font-size: 0.9rem;
+}

@@ -1,0 +1,77 @@
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow-sm form-card">
+        <div class="card-body p-4">
+          <h1 class="h3 mb-1 text-center">Iniciar sesión</h1>
+          <p class="text-muted text-center mb-4">Ingresá tus credenciales para continuar.</p>
+
+          <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Correo electrónico</label>
+              <input
+                id="email"
+                type="email"
+                formControlName="email"
+                class="form-control"
+                [class.is-invalid]="email.invalid && email.touched"
+                autocomplete="email"
+                placeholder="ejemplo@correo.com"
+              />
+              @if (email.touched && email.errors?.['required']) {
+                <div class="invalid-feedback">El correo es obligatorio.</div>
+              }
+              @if (email.touched && email.errors?.['email']) {
+                <div class="invalid-feedback">Formato de correo inválido.</div>
+              }
+            </div>
+
+            <!-- Password con toggle de visibilidad -->
+            <div class="mb-4">
+              <label for="password" class="form-label">Contraseña</label>
+              <div class="input-group">
+                <input
+                  id="password"
+                  [type]="verPassword() ? 'text' : 'password'"
+                  formControlName="password"
+                  class="form-control"
+                  [class.is-invalid]="password.invalid && password.touched"
+                  autocomplete="current-password"
+                  placeholder="Mínimo 6 caracteres"
+                />
+                <button type="button" class="btn btn-outline-secondary" (click)="togglePassword()" aria-label="Mostrar u ocultar contraseña">
+                  <i class="bi" [class.bi-eye]="!verPassword()" [class.bi-eye-slash]="verPassword()"></i>
+                </button>
+              </div>
+              @if (password.touched && password.errors?.['required']) {
+                <div class="text-danger small mt-1">La contraseña es obligatoria.</div>
+              }
+              @if (password.touched && password.errors?.['minlength']) {
+                <div class="text-danger small mt-1">La contraseña debe tener al menos 6 caracteres.</div>
+              }
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100" [disabled]="form.invalid">
+              <i class="bi bi-box-arrow-in-right me-1"></i>Ingresar
+            </button>
+          </form>
+
+          <hr class="my-4" />
+          <p class="text-center small mb-0">
+            ¿No tenés cuenta? <a routerLink="/registro">Registrate</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+@if (modalVisible()) {
+  <app-modal
+    title="Funcionalidad pendiente"
+    message="El inicio de sesión real se implementa en el Sprint #2 (conexión con Supabase)."
+    type="info"
+    (closed)="modalVisible.set(false)"
+  />
+}

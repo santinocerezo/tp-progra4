@@ -1,0 +1,23 @@
+// El link activo (routerLinkActive="active") usa la clase .active de Bootstrap.
+// Le agregamos un subrayado animado para que se note más.
+.nav-link.active {
+  position: relative;
+  color: #fff !important;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.25rem;
+    height: 2px;
+    background: var(--bs-primary);
+    border-radius: 2px;
+    animation: slideIn 0.25s ease-out;
+  }
+}
+
+@keyframes slideIn {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
